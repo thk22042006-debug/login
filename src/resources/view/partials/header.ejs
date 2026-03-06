@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyShop</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    .navbar {
+      background-color: #1a1a2e;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .navbar .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+      min-height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Brand */
+    .navbar-brand {
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 20px;
+      text-decoration: none;
+    }
+    .navbar-brand:hover { color: #EE4D2D; }
+
+    /* Nav list */
+    .navbar-nav {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Dropdown toggle */
+    .nav-link.dropdown-toggle {
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 6px;
+      background-color: rgba(238,77,45,0.18);
+      border: 1px solid rgba(238,77,45,0.4);
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.2s;
+    }
+    .nav-link.dropdown-toggle::after {
+      content: '';
+      display: inline-block;
+      width: 0; height: 0;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 5px solid #ffffff;
+      margin-left: 2px;
+    }
+    .nav-link.dropdown-toggle:hover,
+    .nav-item.dropdown.open .nav-link.dropdown-toggle {
+      color: #ffffff;
+      background-color: rgba(238,77,45,0.32);
+      border-color: rgba(238,77,45,0.6);
+    }
+
+    /* Dropdown wrapper */
+    .nav-item.dropdown { position: relative; }
+
+    /* Dropdown menu */
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      background-color: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+      padding: 6px 0;
+      min-width: 200px;
+      z-index: 999;
+    }
+    .dropdown-menu::before {
+      content: '';
+      position: absolute;
+      top: -6px; right: 18px;
+      border-left: 7px solid transparent;
+      border-right: 7px solid transparent;
+      border-bottom: 7px solid #ffffff;
+    }
+    .nav-item.dropdown.open .dropdown-menu { display: block; }
+
+    /* Dropdown items */
+    .dropdown-item {
+      display: block;
+      color: #222222;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 10px 20px;
+      text-decoration: none;
+      background-color: transparent;
+      transition: background-color 0.18s, color 0.18s, padding-left 0.18s;
+      position: relative;
+      white-space: nowrap;
+    }
+    .dropdown-item:hover {
+      color: #EE4D2D;
+      background-color: #fff4f2;
+      padding-left: 26px;
+    }
+    .dropdown-item::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 50%;
+      width: 3px; height: 55%;
+      background-color: #EE4D2D;
+      border-radius: 0 2px 2px 0;
+      transform: translateY(-50%) scaleY(0);
+      transition: transform 0.18s;
+    }
+    .dropdown-item:hover::before { transform: translateY(-50%) scaleY(1); }
+
+    /* Logout */
+    .dropdown-item.logout-item { color: #d63031; }
+    .dropdown-item.logout-item:hover { background-color: #fff5f5; color: #d63031; }
+    .dropdown-item.logout-item::before { background-color: #d63031; }
+
+    /* Divider */
+    .dropdown-divider {
+      height: 1px;
+      background-color: #eeeeee;
+      margin: 3px 14px;
+    }
+
+    /* Mobile toggler */
+    .navbar-toggler {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 4px;
+      padding: 6px 8px;
+      cursor: pointer;
+    }
+    .navbar-toggler span {
+      display: block;
+      width: 22px; height: 2px;
+      background: #ffffff;
+      border-radius: 2px;
+    }
+
+    @media (max-width: 991px) {
+      .navbar-toggler { display: flex; }
+      .navbar-collapse {
+        display: none;
+        width: 100%;
+        background-color: #1a1a2e;
+        padding: 12px 0 16px;
+        border-top: 1px solid rgba(255,255,255,0.08);
+      }
+      .navbar-collapse.open { display: block; }
+      .navbar .container { flex-wrap: wrap; }
+      .navbar-nav { flex-direction: column; align-items: stretch; width: 100%; }
+      .nav-link.dropdown-toggle {
+        background-color: transparent;
+        border: none;
+        width: 100%;
+        border-radius: 0;
+        padding: 10px 16px;
+      }
+      .dropdown-menu {
+        position: static;
+        background-color: rgba(255,255,255,0.07);
+        box-shadow: none;
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 6px;
+        margin: 4px 8px;
+      }
+      .dropdown-menu::before { display: none; }
+      .dropdown-item { color: rgba(255,255,255,0.85); }
+      .dropdown-item:hover { background-color: rgba(238,77,45,0.18); color: #ffffff; padding-left: 26px; }
+      .dropdown-item.logout-item { color: #ff7675; }
+      .dropdown-divider { border-top-color: rgba(255,255,255,0.1); }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <a class="navbar-brand" href="#">MyShop</a>
+
+    <button class="navbar-toggler" onclick="document.getElementById('navbarSupportedContent').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+
+    <div class="navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav" style="margin-left:auto">
+        <li class="nav-item dropdown" id="accountDropdown">
+          <a class="nav-link dropdown-toggle" href="#"
+             onclick="event.preventDefault(); document.getElementById('accountDropdown').classList.toggle('open')">
+            Tài khoản
+          </a>
+          <div class="dropdown-menu">
+            <a class="dropdown-item" href="#">Đăng sản phẩm</a>
+            <div class="dropdown-divider"></div>
+            <a class="dropdown-item" href="#">Sản phẩm của tôi</a>
+            <div class="dropdown-divider"></div>
+            <a class="dropdown-item logout-item" href="/register/login">Đăng xuất</a>
+            <div class="dropdown-divider"></div>
+            <a class="dropdown-item" href="/my/homepage">Trang Chủ</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<script>
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('#accountDropdown')) {
+      document.getElementById('accountDropdown').classList.remove('open');
+    }
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,359 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap');
+
+:root {
+  --bg: #f4f4f8;
+  --surface: #ffffff;
+  --surface-2: #f9f9fc;
+  --surface-3: #efeff5;
+  --border: #dcdce8;
+  --accent: #5b4cdb;
+  --accent-soft: rgba(91, 76, 219, 0.10);
+  --accent-glow: rgba(91, 76, 219, 0.20);
+  --text: #1a1a2e;
+  --text-muted: #7878a0;
+  --badge-admin: rgba(217, 119, 6, 0.10);
+  --badge-admin-text: #b45309;
+  --badge-user: rgba(22, 163, 74, 0.10);
+  --badge-user-text: #16a34a;
+  --mono: 'Space Mono', monospace;
+  --display: 'Syne', sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--mono);
+  min-height: 100vh;
+  padding: 3rem 2rem;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Grid background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(91, 76, 219, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(91, 76, 219, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Glow orb */
+body::after {
+  content: '';
+  position: fixed;
+  top: -200px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 700px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(91, 76, 219, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Header ── */
+h1 {
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 1.2rem;
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-bottom: 1rem;
+}
+
+h1::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+}
+
+/* ── Admin info bar ── */
+p {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 1.8rem;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+p::before {
+  content: '◈';
+  color: var(--accent);
+  font-size: 0.7rem;
+}
+
+p strong {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ── Table wrapper ── */
+.table-wrapper,
+body > table {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 860px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border) !important;
+  box-shadow:
+    0 0 0 1px rgba(91, 76, 219, 0.10),
+    0 24px 64px rgba(0, 0, 0, 0.10);
+  border-collapse: collapse !important;
+  margin-bottom: 0;
+}
+
+table {
+  width: 100%;
+  max-width: 860px;
+  border-collapse: collapse !important;
+  border: none !important;
+  font-size: 0.82rem;
+  position: relative;
+  z-index: 1;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(91, 76, 219, 0.10),
+    0 24px 64px rgba(0, 0, 0, 0.10);
+  margin-bottom: 1.6rem;
+}
+
+/* Top accent line */
+table::before {
+  content: '';
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), #a78bfa, transparent);
+  z-index: 2;
+}
+
+/* ── Table head ── */
+thead {
+  background: var(--surface-3);
+}
+
+thead tr {
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  font-family: var(--display);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 1rem 1.2rem;
+  text-align: left;
+  border: none !important;
+  white-space: nowrap;
+}
+
+th:first-child {
+  width: 56px;
+  text-align: center;
+  color: var(--accent);
+}
+
+/* ── Table body ── */
+tbody tr {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s ease, transform 0.15s ease;
+  animation: rowIn 0.35s ease both;
+}
+
+tbody tr:nth-child(even) {
+  background: var(--surface-2);
+}
+
+tbody tr:last-child {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background: var(--surface-3);
+  transform: translateX(3px);
+}
+
+/* Staggered row animation */
+tbody tr:nth-child(1)  { animation-delay: 0.04s; }
+tbody tr:nth-child(2)  { animation-delay: 0.08s; }
+tbody tr:nth-child(3)  { animation-delay: 0.12s; }
+tbody tr:nth-child(4)  { animation-delay: 0.16s; }
+tbody tr:nth-child(5)  { animation-delay: 0.20s; }
+tbody tr:nth-child(6)  { animation-delay: 0.24s; }
+tbody tr:nth-child(7)  { animation-delay: 0.28s; }
+tbody tr:nth-child(8)  { animation-delay: 0.32s; }
+tbody tr:nth-child(9)  { animation-delay: 0.36s; }
+tbody tr:nth-child(10) { animation-delay: 0.40s; }
+
+@keyframes rowIn {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+td {
+  padding: 0.9rem 1.2rem;
+  border: none !important;
+  color: var(--text);
+  vertical-align: middle;
+}
+
+/* Index column */
+td:first-child {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* Username column */
+td:nth-child(2) {
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* Email column */
+td:nth-child(3) {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+/* Role column — badge styling */
+td:nth-child(4) {
+  font-size: 0;
+}
+
+td:nth-child(4)::after {
+  content: attr(data-role);
+  font-size: 0.7rem;
+  font-family: var(--display);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.65rem;
+  border-radius: 4px;
+  background: var(--badge-user);
+  color: var(--badge-user-text);
+  border: 1px solid rgba(74, 222, 128, 0.2);
+}
+
+/* Make role text visible without JS using direct content */
+td:nth-child(4) {
+  font-size: 0.7rem;
+}
+
+/* Style role text as badge */
+td:nth-child(4) {
+  font-family: var(--display);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+/* Empty state row */
+td[colspan] {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  padding: 2.5rem;
+  font-style: italic;
+}
+
+td[colspan]::before {
+  content: '— ';
+}
+
+td[colspan]::after {
+  content: ' —';
+}
+
+/* ── Divider ── */
+br {
+  display: none;
+}
+
+/* ── Back link ── */
+a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-family: var(--mono);
+  letter-spacing: 0.02em;
+  padding: 0.6rem 1.2rem;
+  border: 1px solid rgba(91, 76, 219, 0.3);
+  border-radius: 6px;
+  background: rgba(91, 76, 219, 0.06);
+  position: relative;
+  z-index: 1;
+  transition: all 0.2s ease;
+  margin-top: 1.4rem;
+}
+
+a:hover {
+  background: rgba(91, 76, 219, 0.12);
+  border-color: var(--accent);
+  box-shadow: 0 0 20px var(--accent-glow);
+  transform: translateY(-1px);
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  body { padding: 1.5rem 1rem; }
+
+  table { font-size: 0.75rem; }
+
+  th, td { padding: 0.7rem 0.8rem; }
+
+  td:nth-child(3) { display: none; }
+  th:nth-child(3) { display: none; }
+}

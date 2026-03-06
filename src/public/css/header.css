@@ -1,0 +1,194 @@
+/* ============================================================
+   header.css  –  Bootstrap 4 Navbar
+============================================================ */
+
+/* ── NAVBAR ── */
+.navbar.navbar-dark.bg-dark {
+  background-color: #1a1a2e !important;
+  padding-top: 0;
+  padding-bottom: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.navbar .container {
+  min-height: 62px;
+  align-items: center;
+}
+
+/* ── BRAND ── */
+.navbar.navbar-dark.bg-dark .navbar-brand {
+  color: #ffffff !important;
+  font-weight: 700;
+  font-size: 20px;
+  padding: 0;
+}
+
+.navbar.navbar-dark.bg-dark .navbar-brand:hover {
+  color: #EE4D2D !important;
+}
+
+/* ── MOBILE TOGGLER ── */
+.navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.navbar-toggler:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+/* ── DROPDOWN TOGGLE "Tài khoản" ── */
+.navbar-nav .nav-item.dropdown .nav-link.dropdown-toggle {
+  color: #ffffff !important;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 16px !important;
+  border-radius: 6px;
+  background-color: rgba(238, 77, 45, 0.18);
+  border: 1px solid rgba(238, 77, 45, 0.4);
+  transition: background-color 0.2s;
+}
+
+.navbar-nav .nav-item.dropdown .nav-link.dropdown-toggle:hover,
+.navbar-nav .nav-item.dropdown.show .nav-link.dropdown-toggle {
+  color: #ffffff !important;
+  background-color: rgba(238, 77, 45, 0.32) !important;
+  border-color: rgba(238, 77, 45, 0.6);
+}
+
+/* Caret màu trắng */
+.navbar-nav .nav-item.dropdown .nav-link.dropdown-toggle::after {
+  border-top-color: #ffffff;
+  vertical-align: middle;
+  margin-left: 6px;
+}
+
+/* ── DROPDOWN MENU (hộp trắng) ── */
+.navbar-nav .dropdown-menu {
+  background-color: #ffffff !important;
+  border: none !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15) !important;
+  padding: 6px 0 !important;
+  min-width: 200px;
+  margin-top: 8px !important;
+}
+
+/* Mũi tên nhỏ trên dropdown */
+.navbar-nav .dropdown-menu::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  right: 18px;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-bottom: 7px solid #ffffff;
+}
+
+/* ── DROPDOWN ITEMS (chữ đen trên nền trắng) ── */
+.navbar-nav .dropdown-menu .dropdown-item {
+  color: #222222 !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  padding: 10px 20px !important;
+  background-color: transparent !important;
+  transition: background-color 0.18s, color 0.18s, padding-left 0.18s;
+  position: relative;
+  white-space: nowrap;
+}
+
+.navbar-nav .dropdown-menu .dropdown-item:hover,
+.navbar-nav .dropdown-menu .dropdown-item:focus {
+  color: #EE4D2D !important;
+  background-color: #fff4f2 !important;
+  padding-left: 26px !important;
+  outline: none;
+}
+
+/* Thanh đỏ bên trái khi hover */
+.navbar-nav .dropdown-menu .dropdown-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 3px;
+  height: 55%;
+  background-color: #EE4D2D;
+  border-radius: 0 2px 2px 0;
+  transform: translateY(-50%) scaleY(0);
+  transition: transform 0.18s;
+}
+
+.navbar-nav .dropdown-menu .dropdown-item:hover::before {
+  transform: translateY(-50%) scaleY(1);
+}
+
+/* ── ĐĂNG XUẤT – chữ đỏ ── */
+.navbar-nav .dropdown-menu .dropdown-item.logout-item {
+  color: #d63031 !important;
+}
+
+.navbar-nav .dropdown-menu .dropdown-item.logout-item:hover {
+  background-color: #fff5f5 !important;
+  color: #d63031 !important;
+}
+
+.navbar-nav .dropdown-menu .dropdown-item.logout-item::before {
+  background-color: #d63031;
+}
+
+/* ── DIVIDER ── */
+.navbar-nav .dropdown-menu .dropdown-divider {
+  border-top-color: #eeeeee !important;
+  margin: 3px 14px !important;
+}
+
+/* ── MOBILE (≤ 991px) ── */
+@media (max-width: 991.98px) {
+  .navbar-collapse {
+    background-color: #1a1a2e;
+    padding: 12px 0 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .navbar-nav .nav-item.dropdown .nav-link.dropdown-toggle {
+    background-color: transparent;
+    border: none;
+    width: 100%;
+    border-radius: 0;
+    padding: 10px 16px !important;
+  }
+
+  .navbar-nav .dropdown-menu {
+    position: static !important;
+    float: none;
+    background-color: rgba(255, 255, 255, 0.07) !important;
+    box-shadow: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 6px !important;
+    margin: 4px 8px !important;
+  }
+
+  .navbar-nav .dropdown-menu::before {
+    display: none;
+  }
+
+  .navbar-nav .dropdown-menu .dropdown-item {
+    color: rgba(255, 255, 255, 0.85) !important;
+  }
+
+  .navbar-nav .dropdown-menu .dropdown-item:hover {
+    background-color: rgba(238, 77, 45, 0.18) !important;
+    color: #ffffff !important;
+    padding-left: 26px !important;
+  }
+
+  .navbar-nav .dropdown-menu .dropdown-item.logout-item {
+    color: #ff7675 !important;
+  }
+
+  .navbar-nav .dropdown-menu .dropdown-divider {
+    border-top-color: rgba(255, 255, 255, 0.1) !important;
+  }
+}

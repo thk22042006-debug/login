@@ -1,0 +1,282 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Nunito:wght@400;600;700&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0f0c1a;
+  --surface: #1a1630;
+  --accent: #7c5cfc;
+  --accent2: #c084fc;
+  --fb: #1877f2;
+  --text: #e8e4f5;
+  --text-muted: #9b91c1;
+  --input-bg: #13102a;
+  --border: #3a3360;
+  --border-focus: #7c5cfc;
+  --radius: 12px;
+  --shadow: 0 8px 40px rgba(124, 92, 252, 0.18);
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Nunito', sans-serif;
+  color: var(--text);
+  background-image:
+    radial-gradient(ellipse 80% 60% at 60% 0%, rgba(124, 92, 252, 0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 10% 100%, rgba(192, 132, 252, 0.10) 0%, transparent 70%);
+}
+
+br { display: none; }
+
+/* ===== FORM CARD ===== */
+form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 48px 44px 40px;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  animation: slideUp 0.5s cubic-bezier(.22,.68,0,1.2) both;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(32px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ===== TIÊU ĐỀ GIẢ ===== */
+form::before {
+  content: 'Đăng nhập';
+  font-family: 'Sora', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.5px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+form::after {
+  content: '';
+  display: block;
+  height: 3px;
+  width: 48px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 2px;
+  margin-bottom: 28px;
+  order: -1;
+}
+
+/* ===== CÁC DÒNG INPUT ===== */
+form > p {
+  display: flex;
+  flex-direction: column;
+  margin-top: 16px;
+  position: static;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+form > p::before,
+form > p::after {
+  display: none;
+}
+
+form > p:first-of-type {
+  margin-top: 0;
+}
+
+form > p input[type="text"],
+form > p input[type="password"] {
+  margin-top: 6px;
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--input-bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.97rem;
+  font-weight: 400;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+form > p input:focus {
+  border-color: var(--border-focus);
+  background: #17132e;
+  box-shadow: 0 0 0 3px rgba(124, 92, 252, 0.13);
+}
+
+/* ===== NÚT ĐĂNG NHẬP ===== */
+form > button[type="submit"] {
+  margin-top: 28px;
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+  color: #fff;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 4px 20px rgba(124, 92, 252, 0.35);
+}
+
+form > button[type="submit"]:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 28px rgba(124, 92, 252, 0.45);
+}
+
+form > button[type="submit"]:active {
+  transform: translateY(0);
+}
+
+/* ===== P CHỨA NÚT FACEBOOK ===== */
+form > P {
+  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  padding-top: 20px;
+  font-size: inherit;
+  font-weight: inherit;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text);
+}
+
+/* Đường kẻ divider trên nút Facebook */
+form > P::before {
+  content: '';
+  display: block !important;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--border);
+}
+
+form > P::after {
+  display: none !important;
+}
+
+form > P a {
+  text-decoration: none;
+  width: 100%;
+  display: flex;
+}
+
+form > P a button {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 24px;
+  background: var(--fb);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+  white-space: nowrap;
+}
+
+form > P a button::before {
+  content: 'f';
+  font-family: 'Sora', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 900;
+  background: #fff;
+  color: var(--fb);
+  border-radius: 4px;
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+form > P a button:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+/* ===== LINK: Chưa có tài khoản — hàng riêng, center ===== */
+form > p:last-of-type {
+  margin-top: 24px;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  text-transform: none;
+  letter-spacing: 0;
+  text-align: center;
+}
+
+form > p:last-of-type a {
+  color: var(--accent2);
+  text-decoration: none;
+  font-weight: 600;
+  margin-left: 4px;
+  transition: color 0.2s;
+}
+
+form > p:last-of-type a:hover {
+  color: var(--accent);
+}
+
+/* ===== LINK: Quên mật khẩu ===== */
+form > a {
+  display: block;
+  margin-top: 12px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: color 0.2s;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  background: none !important;
+}
+
+form > a::before,
+form > a::after {
+  display: none !important;
+  content: none !important;
+}
+
+form > a:hover {
+  color: var(--accent2);
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trang chủ</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="stylesheet" href="/css/homead.css">
+  <link rel="stylesheet" href="/css/header.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<%- include('partials/header') %>
+
+<!-- DANH SÁCH SẢN PHẨM -->
+<div class="mt-4">
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+    <% items.forEach(item => { %>
+      <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col h-full">
+
+        <div class="h-48 w-full overflow-hidden">
+          <img 
+            src="<%= item.image %>" 
+            alt="<%= item.name %>" 
+            class="w-full h-full object-cover transform hover:scale-105 transition-transform duration-500"
+          />
+        </div>
+
+        <div class="p-5 flex-grow flex flex-col">
+          <div class="text-sm text-indigo-600 font-semibold mb-1">
+            <%= item.category %>
+          </div>
+
+          <h3 class="text-xl font-bold text-gray-900 mb-2">
+            <%= item.name %>
+          </h3>
+
+          <p class="text-gray-600 text-sm mb-4 flex-grow">
+            <%= item.description %>
+          </p>
+
+          <div class="space-y-2 mb-4">
+            <% if (item.features && item.features.length) { %>
+              <% item.features.slice(0, 2).forEach(feat => { %>
+                <span class="inline-block bg-gray-100 rounded-full px-2 py-1 text-xs font-semibold text-gray-600 mr-2">
+                  <%= feat %>
+                </span>
+              <% }) %>
+            <% } %>
+          </div>
+
+          <div class="flex items-center justify-between mt-auto">
+            <span class="text-2xl font-bold text-gray-900">
+              $<%= item.price %>
+            </span>
+
+            <form action="/cart/add/<%= item._id %>" method="POST">
+              <button 
+                type="submit"
+                class="flex items-center justify-center bg-indigo-600 hover:bg-indigo-700 text-white p-2 rounded-full transition-colors"
+              >
+                +
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    <% }) %>
+
+  </div>
+</div>
+
+</body>
+</html>

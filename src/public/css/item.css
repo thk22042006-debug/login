@@ -1,0 +1,224 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Nunito:wght@400;600;700&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0f0c1a;
+  --surface: #1a1630;
+  --accent: #7c5cfc;
+  --accent2: #c084fc;
+  --fb: #1877f2;
+  --text: #e8e4f5;
+  --text-muted: #9b91c1;
+  --input-bg: #13102a;
+  --border: #3a3360;
+  --border-focus: #7c5cfc;
+  --radius: 12px;
+  --shadow: 0 8px 40px rgba(124, 92, 252, 0.18);
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Nunito', sans-serif;
+  color: var(--text);
+  background-image:
+    radial-gradient(ellipse 80% 60% at 60% 0%, rgba(124, 92, 252, 0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 10% 100%, rgba(192, 132, 252, 0.10) 0%, transparent 70%);
+}
+
+.register-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 48px 44px 40px;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: var(--shadow);
+  animation: slideUp 0.5s cubic-bezier(.22,.68,0,1.2) both;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(32px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.register-box h2 {
+  font-family: 'Sora', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 32px;
+  letter-spacing: -0.5px;
+}
+
+.register-box h2::after {
+  content: '';
+  display: block;
+  height: 3px;
+  width: 48px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 2px;
+  margin-top: 8px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+br { display: none; }
+
+label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 6px;
+  margin-top: 16px;
+  display: block;
+}
+
+label:first-of-type { margin-top: 0; }
+
+input[type="text"],
+input[type="password"] {
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--input-bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.97rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+input::placeholder { color: #5a5280; }
+
+input:focus {
+  border-color: var(--border-focus);
+  background: #17132e;
+  box-shadow: 0 0 0 3px rgba(124, 92, 252, 0.13);
+}
+
+button.submit {
+  margin-top: 28px;
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+  color: #fff;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 4px 20px rgba(124, 92, 252, 0.35);
+}
+
+button.submit:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 28px rgba(124, 92, 252, 0.45);
+}
+
+/* ===== DIVIDER: HOẶC trên - FB dưới ===== */
+form > p {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  position: relative;
+}
+
+/* Đường kẻ trái của chữ HOẶC */
+form > p::before {
+  content: '';
+  position: absolute;
+  top: 9px;
+  left: 0;
+  width: calc(50% - 30px);
+  height: 1px;
+  background: var(--border);
+}
+
+/* Đường kẻ phải của chữ HOẶC */
+form > p::after {
+  content: '';
+  position: absolute;
+  top: 9px;
+  right: 0;
+  width: calc(50% - 30px);
+  height: 1px;
+  background: var(--border);
+}
+
+/* Nút Facebook */
+form > p a {
+  text-decoration: none;
+  display: inline-flex;
+}
+
+form > p a button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  background: var(--fb);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+  white-space: nowrap;
+}
+
+form > p a button i {
+  font-size: 1.15rem;
+}
+
+/* Text label trong nút Facebook */
+form > p a button::after {
+  content: 'Tiếp tục với Facebook';
+}
+
+form > p a button:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+/* ===== Link đăng nhập ===== */
+form > a {
+  display: block;
+  margin-top: 24px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  text-decoration: none;
+  line-height: 1.5;
+  transition: color 0.2s;
+}
+
+form > a:hover {
+  color: var(--accent2);
+}

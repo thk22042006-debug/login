@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="/css/ad.css">
+</head>
+<body>
+  <h1>🔥 ADMIN DASHBOARD</h1>
+
+  <p>Xin chào, <strong><%= admin.username %></strong></p>
+  <p>Role: <%= admin.role %></p>
+
+  <hr />
+
+  <ul>
+    <li><a href="/admin/users">Quản lý người dùng</a></li>
+    <li><a href="/admin/profile">Hồ sơ admin</a></li>
+    <li><a href="/my/homepage">Trang user</a></li>
+  </ul>
+
+  <hr />
+  <p>© Admin Panel</p>
+</body>
+</html>

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopee – Shop Together</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/homepage.css">
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header>
+  <div class="nav-top">
+    <a href="#" class="logo">Shop<span>ee</span></a>
+    <div class="search-bar">
+      <input type="text" placeholder="Search for products, brands and more...">
+      <button>🔍</button>
+    </div>
+    <div class="nav-actions">
+      <button type="button">
+         <a href="/register/login" class="nav-btn">Log In</a>
+      
+      </button>
+      <button type="button">
+        <a href="/register" class="nav-btn solid">Sign Up</a>
+      </button>
+      <button class="cart-btn">🛒<span class="cart-badge"></span></button>
+    </div>
+  </div>
+  <div class="nav-links">
+    <div class="nav-links-inner">
+      <a href="#">Customer Service</a>
+      <a href="#">Download App</a>
+      <a href="#">Follow us on</a>
+      <a href="#">📘 Facebook</a>
+      <a href="#">📷 Instagram</a>
+      <a href="#">Seller Centre</a>
+      <a href="#">Become a Seller</a>
+    </div>
+  </div>
+</header>
+
+<!-- ── MAIN ── -->
+<main>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-banner">
+      <div class="hero-tag">🔥 Mega Sale – Today Only</div>
+      <h1>UP TO<br><span>70% OFF</span></h1>
+      <p>Discover millions of deals on top brands</p>
+      <button class="hero-cta">Shop Now →</button>
+      <div class="hero-dots">
+        <span class="active"></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+    <div class="hero-side">
+      <div class="side-card voucher">
+        <div class="side-icon">🎟️</div>
+        <div class="side-text"><h3>Free Vouchers</h3><p>Claim your daily deals</p></div>
+      </div>
+      <div class="side-card coins">
+        <div class="side-icon">🪙</div>
+        <div class="side-text"><h3>Shopee Coins</h3><p>Earn & redeem rewards</p></div>
+      </div>
+      <div class="side-card live">
+        <div class="side-icon">📺</div>
+        <div class="side-text"><h3><span class="live-dot"></span>Live Now</h3><p>Watch & shop in real-time</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MINI BANNERS -->
+  <div class="banner-strip">
+    <div class="mini-banner b1">
+      <div class="mini-banner-icon">💎</div>
+      <div class="mini-banner-text"><h3>Premium Brands</h3><p>Authentic & guaranteed</p></div>
+    </div>
+    <div class="mini-banner b2">
+      <div class="mini-banner-icon">🚚</div>
+      <div class="mini-banner-text"><h3>Free Shipping</h3><p>No min. spend required</p></div>
+    </div>
+    <div class="mini-banner b3">
+      <div class="mini-banner-icon">💳</div>
+      <div class="mini-banner-text"><h3>Pay Later</h3><p>0% interest, flexible plans</p></div>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <div class="section">
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-title"><h2>📦 Categories</h2></div>
+        <a href="#" class="see-all">See All ›</a>
+      </div>
+      <div class="categories-grid">
+        <div class="cat-item"><div class="cat-icon" style="background:#FFF3E0">👗</div><div class="cat-label">Fashion</div></div>
+        <div class="cat-item"><div class="cat-icon" style="background:#E8F5E9">📱</div><div class="cat-label">Electronics</div></div>
+        <div class="cat-item"><div class="cat-icon" style="background:#FCE4EC">💄</div><div class="cat-label">Beauty</div></div>
+        <div class="cat-item"><div class="cat-icon" style="background:#E3F2FD">🏠</div><div class="cat-label">Home & Living</div></div>
+        <div class="cat-item"><div class="cat-icon" style="background:#F3E5F5">⚽</div><div class="cat-label">Sports</div></div>
+        <div class="cat-item"><div class="cat-icon" style="background:#E0F7FA">🎮</div><div class="cat-label">Gaming</div></div>
+        <div class="cat-item"><div class="cat-icon" style="background:#FFF8E1">👶</div><div class="cat-label">Baby & Kids</div></div>
+        <div class="cat-item"><div class="cat-icon" style="background:#FAFAFA">🛒</div><div class="cat-label">Groceries</div></div>
+        <div class="cat-item"><div class="cat-icon" style="background:#EDE7F6">🚗</div><div class="cat-label">Automotive</div></div>
+        <div class="cat-item"><div class="cat-icon" style="background:#E8EAF6">📚</div><div class="cat-label">Books</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLASH SALE -->
+  <div class="section">
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-title">
+          <h2>⚡ Flash Sale</h2>
+          <div class="flash-timer">
+            <span class="timer-label">Ends in</span>
+            <span class="timer-block" id="h">02</span>
+            <span class="timer-sep">:</span>
+            <span class="timer-block" id="m">34</span>
+            <span class="timer-sep">:</span>
+            <span class="timer-block" id="s">17</span>
+          </div>
+        </div>
+        <a href="#" class="see-all">See All ›</a>
+      </div>
+      <div class="products-row">
+
+        <div class="product-card">
+          <span class="badge-top">TOP</span>
+          <div class="product-thumb" style="background:#FFF3E0">👟</div>
+          <div class="product-info">
+            <div class="product-name">Nike Air Max 270 Running Shoes Men Women</div>
+            <div class="product-price-row">
+              <span class="price-sale">₫850K</span>
+              <span class="price-original">₫1.7M</span>
+              <span class="discount-badge">-50%</span>
+            </div>
+            <div class="product-sold">Sold 2.4k</div>
+            <div class="sold-bar"><div class="sold-fill" style="width:78%"></div></div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-thumb" style="background:#FCE4EC">💄</div>
+          <div class="product-info">
+            <div class="product-name">MAC Lipstick Long-lasting Matte Formula</div>
+            <div class="product-price-row">
+              <span class="price-sale">₫320K</span>
+              <span class="price-original">₫650K</span>
+              <span class="discount-badge">-51%</span>
+            </div>
+            <div class="product-sold">Sold 5.1k</div>
+            <div class="sold-bar"><div class="sold-fill" style="width:92%"></div></div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <span class="badge-top">HOT</span>
+          <div class="product-thumb" style="background:#E3F2FD">📱</div>
+          <div class="product-info">
+            <div class="product-name">Samsung Galaxy A55 5G 8GB/256GB Brand New</div>
+            <div class="product-price-row">
+              <span class="price-sale">₫7.9M</span>
+              <span class="price-original">₫11M</span>
+              <span class="discount-badge">-28%</span>
+            </div>
+            <div class="product-sold">Sold 890</div>
+            <div class="sold-bar"><div class="sold-fill" style="width:55%"></div></div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-thumb" style="background:#F3E5F5">🎧</div>
+          <div class="product-info">
+            <div class="product-name">Sony WH-1000XM5 Wireless Noise Cancelling Headphones</div>
+            <div class="product-price-row">
+              <span class="price-sale">₫5.5M</span>
+              <span class="price-original">₫8.9M</span>
+              <span class="discount-badge">-38%</span>
+            </div>
+            <div class="product-sold">Sold 1.2k</div>
+            <div class="sold-bar"><div class="sold-fill" style="width:65%"></div></div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-thumb" style="background:#E8F5E9">⌚</div>
+          <div class="product-info">
+            <div class="product-name">Apple Watch Series 9 GPS 45mm Aluminium Case</div>
+            <div class="product-price-row">
+              <span class="price-sale">₫9.8M</span>
+              <span class="price-original">₫12.9M</span>
+              <span class="discount-badge">-24%</span>
+            </div>
+            <div class="product-sold">Sold 340</div>
+            <div class="sold-bar"><div class="sold-fill" style="width:40%"></div></div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-thumb" style="background:#FFF8E1">🌿</div>
+          <div class="product-info">
+            <div class="product-name">Vitamin C Serum 20% with Hyaluronic Acid 30ml</div>
+            <div class="product-price-row">
+              <span class="price-sale">₫180K</span>
+              <span class="price-original">₫450K</span>
+              <span class="discount-badge">-60%</span>
+            </div>
+            <div class="product-sold">Sold 8.7k</div>
+            <div class="sold-bar"><div class="sold-fill" style="width:98%"></div></div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-thumb" style="background:#EDE7F6">🎮</div>
+          <div class="product-info">
+            <div class="product-name">PlayStation DualSense Controller Wireless</div>
+            <div class="product-price-row">
+              <span class="price-sale">₫1.4M</span>
+              <span class="price-original">₫1.9M</span>
+              <span class="discount-badge">-26%</span>
+            </div>
+            <div class="product-sold">Sold 672</div>
+            <div class="sold-bar"><div class="sold-fill" style="width:48%"></div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- RECOMMENDED FOR YOU -->
+  <div class="section-divider">
+    <h2>✨ Recommended For You</h2>
+    <div class="divider-line"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-card">
+      <div class="recommended-grid">
+
+        <div class="rec-card">
+          <div class="rec-thumb" style="background:#FFF3E0">👗</div>
+          <div class="rec-info">
+            <div class="rec-name">Korean Style Summer Dress Floral Chiffon Women</div>
+            <div class="rec-price">₫245K</div>
+            <div class="rec-meta"><span class="rec-rating">⭐ 4.9</span><span class="rec-loc">📍 Hà Nội</span></div>
+          </div>
+        </div>
+
+        <div class="rec-card">
+          <div class="rec-thumb" style="background:#E3F2FD">💻</div>
+          <div class="rec-info">
+            <div class="rec-name">Laptop Stand Adjustable Aluminium Alloy Ergonomic</div>
+            <div class="rec-price">₫390K</div>
+            <div class="rec-meta"><span class="rec-rating">⭐ 4.8</span><span class="rec-loc">📍 TP.HCM</span></div>
+          </div>
+        </div>
+
+        <div class="rec-card">
+          <div class="rec-thumb" style="background:#FCE4EC">🌸</div>
+          <div class="rec-info">
+            <div class="rec-name">Perfume Women Floral & Fruity Long-lasting 50ml</div>
+            <div class="rec-price">₫520K</div>
+            <div class="rec-meta"><span class="rec-rating">⭐ 4.7</span><span class="rec-loc">📍 Đà Nẵng</span></div>
+          </div>
+        </div>
+
+        <div class="rec-card">
+          <div class="rec-thumb" style="background:#E8F5E9">🍳</div>
+          <div class="rec-info">
+            <div class="rec-name">Non-stick Ceramic Frying Pan 28cm Induction Base</div>
+            <div class="rec-price">₫310K</div>
+            <div class="rec-meta"><span class="rec-rating">⭐ 4.6</span><span class="rec-loc">📍 Hà Nội</span></div>
+          </div>
+        </div>
+
+        <div class="rec-card">
+          <div class="rec-thumb" style="background:#EDE7F6">🎒</div>
+          <div class="rec-info">
+            <div class="rec-name">Backpack Waterproof 30L Hiking Travel USB Charging</div>
+            <div class="rec-price">₫680K</div>
+            <div class="rec-meta"><span class="rec-rating">⭐ 4.9</span><span class="rec-loc">📍 TP.HCM</span></div>
+          </div>
+        </div>
+
+        <div class="rec-card">
+          <div class="rec-thumb" style="background:#FFF8E1">☕</div>
+          <div class="rec-info">
+            <div class="rec-name">Portable Coffee Maker Espresso 350ml Travel Mug</div>
+            <div class="rec-price">₫420K</div>
+            <div class="rec-meta"><span class="rec-rating">⭐ 4.8</span><span class="rec-loc">📍 Hà Nội</span></div>
+          </div>
+        </div>
+
+        <div class="rec-card">
+          <div class="rec-thumb" style="background:#E0F7FA">🧴</div>
+          <div class="rec-info">
+            <div class="rec-name">Korean Sunscreen SPF50+ PA++++ Lightweight 50ml</div>
+            <div class="rec-price">₫165K</div>
+            <div class="rec-meta"><span class="rec-rating">⭐ 4.9</span><span class="rec-loc">📍 TP.HCM</span></div>
+          </div>
+        </div>
+
+        <div class="rec-card">
+          <div class="rec-thumb" style="background:#F3E5F5">🖥️</div>
+          <div class="rec-info">
+            <div class="rec-name">Monitor 24 inch FHD IPS 75Hz Frameless Office</div>
+            <div class="rec-price">₫2.8M</div>
+            <div class="rec-meta"><span class="rec-rating">⭐ 4.7</span><span class="rec-loc">📍 Hà Nội</span></div>
+          </div>
+        </div>
+
+        <div class="rec-card">
+          <div class="rec-thumb" style="background:#FFF3E0">🏋️</div>
+          <div class="rec-info">
+            <div class="rec-name">Resistance Bands Set 5-level Fitness Workout Home</div>
+            <div class="rec-price">₫195K</div>
+            <div class="rec-meta"><span class="rec-rating">⭐ 4.8</span><span class="rec-loc">📍 Đà Nẵng</span></div>
+          </div>
+        </div>
+
+        <div class="rec-card">
+          <div class="rec-thumb" style="background:#FCE4EC">🧸</div>
+          <div class="rec-info">
+            <div class="rec-name">Sanrio Cinnamoroll Plush Stuffed Toy 35cm</div>
+            <div class="rec-price">₫280K</div>
+            <div class="rec-meta"><span class="rec-rating">⭐ 5.0</span><span class="rec-loc">📍 TP.HCM</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4>Customer Care</h4>
+      <a href="#">Help Centre</a>
+      <a href="#">How to Buy</a>
+      <a href="#">How to Return</a>
+      <a href="#">Payment Methods</a>
+      <a href="#">Track Order</a>
+    </div>
+    <div class="footer-col">
+      <h4>About Shopee</h4>
+      <a href="#">About Us</a>
+      <a href="#">Careers</a>
+      <a href="#">Blog</a>
+      <a href="#">Press</a>
+    </div>
+    <div class="footer-col">
+      <h4>Payment Partners</h4>
+      <a href="#">💳 Visa / Mastercard</a>
+      <a href="#">🏦 Bank Transfer</a>
+      <a href="#">💵 Cash on Delivery</a>
+      <a href="#">📱 ShopeePay</a>
+    </div>
+    <div class="footer-col">
+      <h4>Follow Us</h4>
+      <a href="#">📘 Facebook</a>
+      <a href="#">📷 Instagram</a>
+      <a href="#">🎵 TikTok</a>
+      <a href="#">📺 YouTube</a>
+    </div>
+    <div class="footer-col">
+      <h4>Download App</h4>
+      <a href="#">📱 App Store</a>
+      <a href="#">🤖 Google Play</a>
+      <a href="#">🔲 Scan QR Code</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 Shopee · All rights reserved · Privacy Policy · Terms of Service
+  </div>
+</footer>
+
+<script>
+  // Flash sale countdown timer
+  let totalSeconds = 2 * 3600 + 34 * 60 + 17;
+  function updateTimer() {
+    if (totalSeconds <= 0) return;
+    totalSeconds--;
+    const h = Math.floor(totalSeconds / 3600);
+    const m = Math.floor((totalSeconds % 3600) / 60);
+    const s = totalSeconds % 60;
+    document.getElementById('h').textContent = String(h).padStart(2, '0');
+    document.getElementById('m').textContent = String(m).padStart(2, '0');
+    document.getElementById('s').textContent = String(s).padStart(2, '0');
+  }
+  setInterval(updateTimer, 1000);
+
+  // Click ripple on product cards
+  document.querySelectorAll('.product-card, .rec-card').forEach(card => {
+    card.addEventListener('click', () => {
+      card.style.transform = 'scale(0.97)';
+      setTimeout(() => card.style.transform = '', 150);
+    });
+  });
+</script>
+
+</body>
+</html>

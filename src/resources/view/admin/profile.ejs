@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Profile (Temp)</title>
+
+  <!-- CSS admin -->
+  <link rel="stylesheet" href="/css/profile.css">
+</head>
+<body>
+
+  <h1>👤 HỒ SƠ ADMIN</h1>
+
+  <ul>
+    <li>
+      <strong>ID</strong>
+      <span><%= admin._id %></span>
+    </li>
+
+    <li>
+      <strong>Username</strong>
+      <span><%= admin.username %></span>
+    </li>
+
+    <li>
+      <strong>Role</strong>
+      <span><%= admin.role %></span>
+    </li>
+  </ul>
+
+  <hr />
+
+     <a href="/admin/dashboard">⬅ Quay về Dashboard</a>
+
+</body>
+</html>
